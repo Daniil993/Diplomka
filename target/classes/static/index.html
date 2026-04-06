@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>EcoFlow</title>
+    <link rel="stylesheet" href="style.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body class="light">
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <div class="nav-brand">
+        <span class="leaf-icon">🌿</span>
+        <span class="brand-name">EcoFlow</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+        <a href="#" class="nav-link" data-page="home" data-i18n="nav.home">Главная</a>
+        <a href="#" class="nav-link" data-page="actions" data-i18n="nav.actions">Эко-акции</a>
+        <a href="#" class="nav-link" data-page="rewards" data-i18n="nav.rewards">Награды</a>
+        <a href="#" class="nav-link" data-page="partners" data-i18n="nav.partners">Партнёры</a>
+        <a href="#" class="nav-link" id="profileLink" data-page="profile" data-i18n="nav.profile" style="display:none">Профиль</a>
+    </div>
+    <div class="nav-controls">
+        <button class="ctrl-btn" id="langToggle" title="Switch language">RU</button>
+        <button class="ctrl-btn" id="themeToggle" title="Toggle theme">🌙</button>
+        <button class="btn btn-outline" id="loginBtn" data-i18n="nav.login">Войти</button>
+        <button class="btn btn-primary" id="registerBtn" data-i18n="nav.register">Регистрация</button>
+        <button class="btn btn-outline" id="logoutBtn" style="display:none" data-i18n="nav.logout">Выйти</button>
+    </div>
+    <button class="burger" id="burger">☰</button>
+</nav>
+
+<!-- PAGES -->
+<main class="main" id="app">
+
+    <!-- HOME PAGE -->
+    <div id="page-home" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-badge" data-i18n="home.badge">🌱 Экологическая платформа</div>
+                <h1 class="hero-title" data-i18n="home.title">Делай добро —<br/>получай награды</h1>
+                <p class="hero-sub" data-i18n="home.subtitle">Участвуй в эко-акциях, зарабатывай EcoTokens и обменивай их на реальные призы от партнёров</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-lg" id="heroRegisterBtn" data-i18n="home.cta">Начать сейчас</button>
+                    <button class="btn btn-ghost btn-lg" data-page="actions" data-i18n="home.explore">Смотреть акции →</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="eco-circle">
+                    <div class="eco-ring ring1"></div>
+                    <div class="eco-ring ring2"></div>
+                    <div class="eco-ring ring3"></div>
+                    <div class="eco-center">🌍</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-num" id="statUsers">—</div>
+                    <div class="stat-label" data-i18n="home.stat.users">Участников</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">♻️</div>
+                    <div class="stat-num" id="statActions">—</div>
+                    <div class="stat-label" data-i18n="home.stat.actions">Эко-акций</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-num" id="statRewards">—</div>
+                    <div class="stat-label" data-i18n="home.stat.rewards">Наград</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🤝</div>
+                    <div class="stat-num" id="statPartners">—</div>
+                    <div class="stat-label" data-i18n="home.stat.partners">Партнёров</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features-section">
+            <h2 class="section-title" data-i18n="home.how">Как это работает</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-num">01</div>
+                    <div class="feature-icon">📝</div>
+                    <h3 data-i18n="home.f1.title">Регистрируйся</h3>
+                    <p data-i18n="home.f1.desc">Создай аккаунт и присоединись к сообществу экоактивистов</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-num">02</div>
+                    <div class="feature-icon">🌿</div>
+                    <h3 data-i18n="home.f2.title">Участвуй в акциях</h3>
+                    <p data-i18n="home.f2.desc">Выполняй экологические задания и получай EcoTokens за каждое действие</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-num">03</div>
+                    <div class="feature-icon">🎁</div>
+                    <h3 data-i18n="home.f3.title">Получай награды</h3>
+                    <p data-i18n="home.f3.desc">Обменивай токены на скидки, подарки и привилегии от партнёров</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ACTIONS PAGE -->
+    <div id="page-actions" class="page">
+        <div class="page-header">
+            <h1 data-i18n="actions.title">Эко-акции</h1>
+            <p data-i18n="actions.subtitle">Участвуй и зарабатывай EcoTokens</p>
+        </div>
+        <div class="filter-bar">
+            <input class="search-input" id="actionsSearch" type="text" data-i18n-placeholder="actions.search" placeholder="Поиск акций..."/>
+        </div>
+        <div class="cards-grid" id="actionsGrid">
+            <div class="loading-state">
+                <div class="spinner"></div>
+                <span data-i18n="loading">Загрузка...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- REWARDS PAGE -->
+    <div id="page-rewards" class="page">
+        <div class="page-header">
+            <h1 data-i18n="rewards.title">Награды</h1>
+            <p data-i18n="rewards.subtitle">Обменяй EcoTokens на реальные призы</p>
+        </div>
+        <div class="filter-bar">
+            <input class="search-input" id="rewardsSearch" type="text" data-i18n-placeholder="rewards.search" placeholder="Поиск наград..."/>
+        </div>
+        <div class="cards-grid" id="rewardsGrid">
+            <div class="loading-state">
+                <div class="spinner"></div>
+                <span data-i18n="loading">Загрузка...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PARTNERS PAGE -->
+    <div id="page-partners" class="page">
+        <div class="page-header">
+            <h1 data-i18n="partners.title">Партнёры</h1>
+            <p data-i18n="partners.subtitle">Компании, которые заботятся о природе</p>
+        </div>
+        <div class="cards-grid" id="partnersGrid">
+            <div class="loading-state">
+                <div class="spinner"></div>
+                <span data-i18n="loading">Загрузка...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROFILE PAGE -->
+    <div id="page-profile" class="page">
+        <div class="page-header">
+            <h1 data-i18n="profile.title">Профиль</h1>
+        </div>
+        <div class="profile-layout">
+            <div class="profile-card">
+                <div class="profile-avatar" id="profileAvatar">🌿</div>
+                <div class="profile-info">
+                    <h2 id="profileName">—</h2>
+                    <p id="profileEmail" class="text-muted">—</p>
+                    <span class="badge badge-role" id="profileRole">—</span>
+                </div>
+                <div class="token-display">
+                    <div class="token-icon">🪙</div>
+                    <div>
+                        <div class="token-amount" id="profileTokens">0</div>
+                        <div class="token-label">EcoTokens</div>
+                    </div>
+                </div>
+                <div class="profile-district">
+                    <span class="text-muted" data-i18n="profile.district">Район:</span>
+                    <span id="profileDistrict">—</span>
+                </div>
+            </div>
+            <div class="profile-history">
+                <h3 data-i18n="profile.history">История транзакций</h3>
+                <div id="transactionsList" class="transactions-list">
+                    <div class="empty-state" data-i18n="profile.noHistory">Нет транзакций</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal">
+    <div class="modal">
+        <button class="modal-close" id="modalClose">✕</button>
+        <div class="modal-tabs">
+            <button class="modal-tab active" id="tabLogin" data-i18n="auth.login">Войти</button>
+            <button class="modal-tab" id="tabRegister" data-i18n="auth.register">Регистрация</button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" class="auth-form">
+            <div class="form-group">
+                <label data-i18n="auth.email">Email</label>
+                <input type="email" id="loginEmail" required/>
+            </div>
+            <div class="form-group">
+                <label data-i18n="auth.password">Пароль</label>
+                <input type="password" id="loginPassword" required/>
+            </div>
+            <div class="form-error" id="loginError"></div>
+            <button type="submit" class="btn btn-primary btn-full" data-i18n="auth.loginBtn">Войти</button>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="registerForm" class="auth-form" style="display:none">
+            <div class="form-group">
+                <label data-i18n="auth.name">Имя</label>
+                <input type="text" id="regName" required/>
+            </div>
+            <div class="form-group">
+                <label data-i18n="auth.email">Email</label>
+                <input type="email" id="regEmail" required/>
+            </div>
+            <div class="form-group">
+                <label data-i18n="auth.password">Пароль</label>
+                <input type="password" id="regPassword" required minlength="8"/>
+            </div>
+            <div class="form-group">
+                <label data-i18n="auth.district">Район</label>
+                <input type="text" id="regDistrict"/>
+            </div>
+            <div class="form-error" id="registerError"></div>
+            <button type="submit" class="btn btn-primary btn-full" data-i18n="auth.registerBtn">Зарегистрироваться</button>
+        </form>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
